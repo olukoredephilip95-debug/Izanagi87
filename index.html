@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c2c">
+<meta name="description" content="Izanagi Mobile wholesale smartphones and accessories. Browse stock and build a bulk order quote.">
+<title>Izanagi Mobile | Wholesale phones, better business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+<div class="announcement"><i></i> WHOLESALE MADE SIMPLE <b>/</b> BETTER UNIT RATES ON LARGER ORDERS</div>
+<header class="header">
+  <a class="brand" href="#home"><span class="brand-icon">i<span>.</span></span><span><strong>IZANAGI</strong><small>MOBILE WHOLESALE</small></span></a>
+  <nav id="nav"><a href="#catalog">Catalogue</a><a href="#how">How it works</a><a href="#why">Why Izanagi</a></nav>
+  <div class="header-actions"><button id="openCart" class="cart-trigger" aria-label="Open quote list"><span class="cart-symbol">▱</span> Quote list <b id="cartCount">0</b></button><a class="btn btn-dark header-cta" href="#catalog">Explore stock <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button></div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow"><i></i> YOUR WHOLESALE PHONE PARTNER</div>
+    <h1>Good phones.<br><em>Better business.</em></h1>
+    <p>Source popular smartphones and everyday essentials with clear bulk pricing, practical minimums and one simple quote list.</p>
+    <div class="hero-actions"><a class="btn btn-lime" href="#catalog">Browse the catalogue <span>↗</span></a><a class="light-link" href="#how">See how it works <span>↓</span></a></div>
+    <div class="hero-proof"><div class="proof-dots"><span>i</span><span>◉</span><span>+</span></div><div><strong>Built for bulk buyers</strong><small>Retailers · Resellers · Business teams</small></div></div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+    <div class="hero-phone"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=85" alt="Modern smartphone"></div>
+    <div class="float-card float-a"><span class="float-icon">↗</span><div><small>BUILT FOR VOLUME</small><strong>One easy quote</strong></div></div>
+    <div class="float-card float-b"><i></i><div><small>THE IZANAGI WAY</small><strong>Simple. Straightforward.</strong></div></div>
+    <div class="art-caption">THE RIGHT STOCK, READY FOR YOUR NEXT MOVE.</div>
+  </div>
+  <div class="hero-bottom"><span>SMARTER SOURCING STARTS HERE</span><i></i><span>PHONES <b>·</b> ACCESSORIES <b>·</b> BULK ORDERS</span></div>
+</section>
+
+<section class="trust-strip" id="why">
+  <div><span>◎</span><p><strong>Clear pricing</strong><small>Know your unit cost</small></p></div>
+  <div><span>▤</span><p><strong>Volume tiers</strong><small>Better rates as you scale</small></p></div>
+  <div><span>⌁</span><p><strong>Easy ordering</strong><small>Build one tidy quote list</small></p></div>
+  <div><span>◇</span><p><strong>Human support</strong><small>Confirm details before payment</small></p></div>
+</section>
+
+<section class="catalog section-wrap" id="catalog">
+  <div class="section-heading"><div><div class="eyebrow"><i></i> THE WHOLESALE CATALOGUE</div><h2>Find your next<br><em>best-seller.</em></h2></div><p>Explore a sample range. Add the products you need to your quote list and see your estimated bulk total.</p></div>
+  <div class="toolbar">
+    <div class="tabs" role="group" aria-label="Filter products">
+      <button class="tab active" data-category="All">All stock <span id="allCount">08</span></button><button class="tab" data-category="iPhone">iPhone</button><button class="tab" data-category="Android">Android</button><button class="tab" data-category="Accessories">Accessories</button>
+    </div>
+    <div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search products..." aria-label="Search products"></label><select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+  </div>
+  <div class="product-grid" id="productGrid" aria-live="polite"></div>
+  <p class="disclaimer"><b>i</b> Prices and stock shown are illustrative catalogue data. Confirm availability, condition, warranty and final pricing with the seller before payment.</p>
+</section>
+
+<section class="bulk-banner">
+  <div class="banner-orbit"></div><div class="banner-copy"><div class="eyebrow eyebrow-light"><i></i> MORE UNITS. MORE VALUE.</div><h2>Buying for a store,<br>team or growing business?</h2><p>Put your shortlist together. Your quote can include multiple models and quantities in one request.</p><button class="btn btn-lime" id="bannerQuote">Build a wholesale quote <span>↗</span></button></div>
+  <div class="bulk-stamp"><small>BUILT</small><strong>FOR<br>BULK</strong><small>BUYERS</small></div>
+</section>
+
+<section class="how section-wrap" id="how">
+  <div class="how-copy"><div class="eyebrow"><i></i> NO COMPLICATED CHECKOUT</div><h2>Three steps.<br><em>One smart order.</em></h2><p>Get your shortlist in shape first. Confirm the details with the seller before money changes hands.</p></div>
+  <div class="steps">
+    <article><b>01</b><div><h3>Choose your stock</h3><p>Browse the catalogue, compare models and add the quantities you need.</p></div><span>↗</span></article>
+    <article><b>02</b><div><h3>Build your quote</h3><p>Review your list and copy a clean request with your selected products.</p></div><span>↗</span></article>
+    <article><b>03</b><div><h3>Confirm and order</h3><p>Agree on live stock, final pricing, delivery and payment directly with the seller.</p></div><span>↗</span></article>
+  </div>
+</section>
+<section class="closing"><div><div class="eyebrow eyebrow-light"><i></i> READY WHEN YOU ARE</div><h2>Let's make your<br>next order count.</h2></div><a class="btn btn-lime" href="#catalog">Explore wholesale stock <span>↗</span></a></section>
+</main>
+
+<footer class="footer"><a class="brand" href="#home"><span class="brand-icon">i<span>.</span></span><span><strong>IZANAGI</strong><small>MOBILE WHOLESALE</small></span></a><p>Wholesale sourcing, made straightforward.</p><small>© <span id="year"></span> Izanagi Mobile. Product details are subject to confirmation.</small></footer>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Your quote list" aria-hidden="true">
+  <div class="drawer-head"><div><small>YOUR SELECTION</small><h2>Quote list <span id="drawerCount">(0 units)</span></h2></div><button class="close" id="closeCart" aria-label="Close quote list">×</button></div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="empty" id="empty"><span>＋</span><h3>Your list is waiting.</h3><p>Add products from the catalogue to start a wholesale quote.</p><button class="btn btn-dark" id="continue">Browse products</button></div>
+  <div class="drawer-foot" id="drawerFoot"><div><span>Estimated total</span><strong id="drawerTotal">₦0</strong></div><p>Illustrative estimate only. Final prices and availability must be confirmed.</p><button class="btn btn-lime full" id="continueQuote">Continue to quote <span>↗</span></button></div>
+</aside>
+
+<dialog class="quote-dialog" id="quoteDialog">
+<form id="quoteForm">
+  <div class="dialog-head"><div><small>ALMOST THERE</small><h2>Make it a <em>quote.</em></h2></div><button class="close" type="button" id="closeDialog" aria-label="Close form">×</button></div>
+  <p class="dialog-intro">Add your details. We'll prepare a message you can copy and send to your supplier.</p>
+  <div class="form-grid">
+    <label>Your name<input name="name" required placeholder="e.g. Alex Okafor"></label>
+    <label>Business name <small>OPTIONAL</small><input name="business" placeholder="Your store or company"></label>
+    <label>Contact number<input name="phone" required type="tel" placeholder="+234..."></label>
+    <label>Delivery location<input name="location" required placeholder="City / state"></label>
+  </div>
+  <label class="notes">Anything else? <small>OPTIONAL</small><textarea name="notes" rows="3" placeholder="Preferred colours, storage, delivery timing..."></textarea></label>
+  <div class="dialog-total"><span>Estimated quote value</span><strong id="dialogTotal">₦0</strong></div>
+  <button class="btn btn-lime full" type="submit">Copy quote request <span>↗</span></button>
+  <p class="feedback" id="feedback" role="status" aria-live="polite"></p><p class="dialog-note">This demo prepares a message only. No payment is taken and no order is submitted automatically.</p>
+</form>
+</dialog>
+</body></html>
