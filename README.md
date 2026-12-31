@@ -31,7 +31,7 @@ All products, prices, stock labels and volume discount examples in the current c
 - Email/password sign-up and sign-in are provided by `public/login.html`.
 - Signed-in customers can update their own details on `/account.html`; the Worker validates the session cookie before serving this route.
 - `public/auth.js` uses the Supabase publishable key. It is intended for browser use; never put a Supabase secret or service-role key in the frontend.
-- The Worker uses `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from `wrangler.jsonc` to validate and refresh sessions. The publishable key is safe to expose; do not add a service-role key.
+- The Worker uses `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from `wrangler.jsonc` to validate short-lived HttpOnly sessions. When a Worker session expires, the login page re-establishes it from the Supabase browser session. The publishable key is safe to expose; do not add a service-role key.
 - The `public.profiles` table is protected by RLS. Users can only read, insert and update the row whose ID matches their authenticated user ID.
 - Before launch, set the Supabase Auth Site URL and redirect allowlist to the deployed PHISTHER hostname (and your local development URL). Confirm the email provider and email-delivery settings.
 - The customer account route is protected, but staff/admin permissions are not implemented yet. Do not treat a normal customer account as an administrator.
