@@ -1,4 +1,4 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm";
 
 const SUPABASE_URL = "https://gcitqcnwzgistttgdzqx.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Bf2_ZRfIC1ktPBVB0nX-bA_kUawOmd2";
