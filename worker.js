@@ -54,11 +54,11 @@ function clearSessionHeaders() {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/") && !env.SUPABASE_URL) {
-      return Response.json({ error: "Supabase is not configured on this Worker." }, { status: 503 });
-    }
     if (url.pathname === "/api/health") {
       return Response.json({ ok: true, service: "PHISTHER API", status: "operational", platform: "Cloudflare Workers", timestamp: new Date().toISOString() }, { headers: { "Cache-Control": "no-store" } });
+    }
+    if (url.pathname.startsWith("/api/") && (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY)) {
+      return Response.json({ error: "Supabase is not configured on this Worker." }, { status: 503 });
     }
     if (url.pathname === "/api/session" && request.method === "DELETE") {
       return new Response(null, { status: 204, headers: clearSessionHeaders() });
@@ -82,7 +82,7 @@ export default {
       if (!session) return Response.redirect(new URL("/login.html", request.url), 302);
       const response = await env.ASSETS.fetch(new Request(new URL("/account.html", request.url), request));
       const headers = new Headers(response.headers);
-      session.headers.forEach((value, key) => headers.append(key, value));
+      for (const value of (session.headers.getSetCookie?.() || [])) headers.append("Set-Cookie", value);
       headers.set("Cache-Control", "no-store");
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
