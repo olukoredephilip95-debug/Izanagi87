@@ -35,3 +35,10 @@ All products, prices, stock labels and volume discount examples in the current c
 - The `public.profiles` table is protected by RLS. Users can only read, insert and update the row whose ID matches their authenticated user ID.
 - Before launch, set the Supabase Auth Site URL and redirect allowlist to the deployed PHISTHER hostname (and your local development URL). Confirm the email provider and email-delivery settings.
 - The customer account route is protected, but staff/admin permissions are not implemented yet. Do not treat a normal customer account as an administrator.
+
+ 
+### Supabase URL configuration
+In Supabase Dashboard → Authentication → URL Configuration:
+- Set Site URL to `https://phisther.phisther.workers.dev`.
+- Add `https://phisther.phisther.workers.dev/**` to Redirect URLs.
+- For local development, also add `http://localhost:8787/**`.
