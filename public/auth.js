@@ -40,7 +40,7 @@ if (authForm) {
       if (mode === "signup") {
         const full_name = String(data.get("full_name") || "").trim();
         const { data: result, error } = await supabase.auth.signUp({
-          email, password, options: { data: { full_name }, emailRedirectTo: location.origin + "/account.html" }
+          email, password, options: { data: { full_name }, emailRedirectTo: location.origin + "/login.html?confirmed=1" }
         });
         if (error) throw error;
         if (!result.session) {
