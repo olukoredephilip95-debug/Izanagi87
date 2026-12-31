@@ -12,12 +12,20 @@ async function syncWorkerSession(session) {
   const response = await fetch("/api/session", {
     method: "POST", credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ access_token: session.access_token, refresh_token: session.refresh_token })
+    body: JSON.stringify({ access_token: session.access_token })
   });
   if (!response.ok) throw new Error("Could not establish the secure website session. Please sign in again.");
 }
 const authForm = $("authForm");
 if (authForm) {
+  const { data: initialSession } = await supabase.auth.getSession();
+  if (initialSession.session) {
+    const { data: initialUser, error: initialError } = await supabase.auth.getUser();
+    if (!initialError && initialUser.user) {
+      const currentSession = (await supabase.auth.getSession()).data.session;
+      if (currentSession) { await syncWorkerSession(currentSession); location.replace("/account.html"); }
+    }
+  }
   let mode = "signin";
   document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => {
     mode = button.dataset.mode;
