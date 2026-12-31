@@ -1,5 +1,5 @@
 // Izanagi Mobile wholesale catalogue. Replace sample data before launch.
-const STORE_CONFIG = { whatsappNumber: "", currency: "NGN" }; // WhatsApp: international digits only, e.g. 2348012345678
+const STORE_CONFIG = { whatsappNumber: "2348136154524", currency: "NGN" }; // WhatsApp: international digits only, e.g. 2348012345678
 const products = [
 {id:"tecno-spark30c",brand:"Tecno",name:"Tecno Spark 30C",spec:"128GB · 4GB RAM · Brand new",category:"Tecno",price:185000,moq:5,tag:"Popular",image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=720&q=82",tier:"Extra savings from 20+ units"},
 {id:"tecno-camon30",brand:"Tecno",name:"Tecno Camon 30",spec:"256GB · 8GB RAM · Brand new",category:"Tecno",price:315000,moq:5,tag:"Camera pick",image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=720&q=82",tier:"Extra savings from 20+ units"},
