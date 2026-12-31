@@ -1,5 +1,4 @@
 const COOKIE_ACCESS = "phisther_access";
-const COOKIE_REFRESH = "phisther_refresh";
 const cookie = (name, value, maxAge) => `${name}=${value}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${maxAge}`;
 const clearCookie = (name) => `${name}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`;
 function cookies(request) {
@@ -15,19 +14,9 @@ async function supabaseUser(env, accessToken) {
   if (!response.ok) return null;
   return response.json();
 }
-async function refreshTokens(env, refreshToken) {
-  const response = await fetch(env.SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
-    method: "POST",
-    headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ refresh_token: refreshToken })
-  });
-  if (!response.ok) return null;
-  return response.json();
-}
-function sessionHeaders(session) {
+async function sessionHeaders(session) {
   const headers = new Headers({ "Cache-Control": "no-store" });
   headers.append("Set-Cookie", cookie(COOKIE_ACCESS, session.access_token, Math.max(60, session.expires_in || 3600)));
-  headers.append("Set-Cookie", cookie(COOKIE_REFRESH, session.refresh_token, 60 * 60 * 24 * 30));
   return headers;
 }
 async function getSession(request, env) {
@@ -48,7 +37,6 @@ async function getSession(request, env) {
 function clearSessionHeaders() {
   const headers = new Headers({ "Cache-Control": "no-store" });
   headers.append("Set-Cookie", clearCookie(COOKIE_ACCESS));
-  headers.append("Set-Cookie", clearCookie(COOKIE_REFRESH));
   return headers;
 }
 export default {
@@ -66,10 +54,10 @@ export default {
     if (url.pathname === "/api/session" && request.method === "POST") {
       let body;
       try { body = await request.json(); } catch { return Response.json({ error: "Invalid JSON body." }, { status: 400 }); }
-      if (!body?.access_token || !body?.refresh_token) return Response.json({ error: "Missing session tokens." }, { status: 400 });
+      if (!body?.access_token) return Response.json({ error: "Missing access token." }, { status: 400 });
       const user = await supabaseUser(env, body.access_token);
       if (!user) return Response.json({ error: "Invalid or expired sign-in session." }, { status: 401 });
-      const headers = new Headers(sessionHeaders({ access_token: body.access_token, refresh_token: body.refresh_token, expires_in: 3600 }));
+      const headers = new Headers(sessionHeaders({ access_token: body.access_token, expires_in: 3600 }));
       return Response.json({ ok: true }, { headers });
     }
     if (url.pathname === "/api/me") {
